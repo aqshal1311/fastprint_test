@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contoh Tombol Hapus - FastPrint</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .example-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .example-card h2 {
+            color: #667eea;
+            font-size: 18px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .code-block {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            margin-bottom: 15px;
+        }
+
+        .code-block code {
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .example-demo {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: #f39c12;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #e67e22;
+            transform: translateY(-2px);
+        }
+
+        .note {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #1565c0;
+            margin-top: 15px;
+        }
+
+        .description {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Contoh Implementasi Tombol Hapus dengan JavaScript Confirm</h1>
+
+        <div class="examples-grid">
+            <!-- Contoh 1: Form dengan Confirm -->
+            <div class="example-card">
+                <h2>1️⃣ Form + Confirm Dialog</h2>
+                <p class="description">
+                    Menggunakan form submission dengan event listener untuk menampilkan konfirmasi sebelum mengirim form.
+                </p>
+
+                <div class="code-block">
+                    <code>&lt;form method="post" id="deleteForm"&gt;
+    {% csrf_token %}
+    &lt;button type="submit" class="btn btn-danger"&gt;
+        Hapus
+    &lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+document.getElementById('deleteForm')
+    .addEventListener('submit', function(e) {
+        if (!confirm('Yakin hapus?')) {
+            e.preventDefault();
+        }
+    });
+&lt;/script&gt;</code>
+                </div>
+
+                <div class="example-demo">
+                    <form method="post" id="form1" onsubmit="return false;">
+                        <button type="submit" class="btn btn-danger" onclick="confirmDelete(event, 'Produk A')">
+                            🗑️ Hapus Produk A
+                        </button>
+                    </form>
+                </div>
+
+                <div class="note">
+                    ✓ Cara terbaik - Standard dan cross-browser compatible
+                </div>
+            </div>
+
+            <!-- Contoh 2: Direct Link dengan Confirm -->
+            <div class="example-card">
+                <h2>2️⃣ Link dengan onclick</h2>
+                <p class="description">
+                    Menggunakan link dengan event handler onclick untuk menampilkan konfirmasi.
+                </p>
+
+                <div class="code-block">
+                    <code>&lt;a href="/products/1/delete/" 
+   class="btn btn-danger"
+   onclick="return confirm('Yakin hapus?')"&gt;
+    🗑️ Hapus
+&lt;/a&gt;</code>
+                </div>
+
+                <div class="example-demo">
+                    <a href="#" class="btn btn-danger" onclick="return confirm('Yakin hapus Produk B?')">
+                        🗑️ Hapus Produk B
+                    </a>
+                </div>
+
+                <div class="note">
+                    ⚠️ Sederhana tapi kurang professional
+                </div>
+            </div>
+
+            <!-- Contoh 3: Button onclick dengan Custom Function -->
+            <div class="example-card">
+                <h2>3️⃣ Button dengan Custom Function</h2>
+                <p class="description">
+                    Menggunakan button dengan custom function untuk kontrol penuh atas pesan konfirmasi.
+                </p>
+
+                <div class="code-block">
+                    <code>&lt;button class="btn btn-danger"
+        onclick="deleteWithConfirm('Produk C', 3)"&gt;
+    🗑️ Hapus Produk C
+&lt;/button&gt;
+
+&lt;script&gt;
+function deleteWithConfirm(name, id) {
+    if (confirm(`Hapus "${name}"?`)) {
+        window.location.href = 
+            `/products/${id}/delete/`;
+    }
+}
+&lt;/script&gt;</code>
+                </div>
+
+                <div class="example-demo">
+                    <button class="btn btn-danger" onclick="deleteWithConfirm('Produk C', 3)">
+                        🗑️ Hapus Produk C
+                    </button>
+                </div>
+
+                <div class="note">
+                    ✓ Fleksibel dan mudah dikustomisasi
+                </div>
+            </div>
+
+            <!-- Contoh 4: Data Attributes -->
+            <div class="example-card">
+                <h2>4️⃣ Data Attributes + Event Delegation</h2>
+                <p class="description">
+                    Menggunakan data attributes untuk menyimpan informasi, kemudian handle dengan event delegation.
+                </p>
+
+                <div class="code-block">
+                    <code>&lt;button class="btn btn-danger delete-btn"
+        data-product-id="4"
+        data-product-name="Produk D"&gt;
+    🗑️ Hapus Produk D
+&lt;/button&gt;
+
+&lt;script&gt;
+document.addEventListener('click', (e) => {
+    if (e.target.classList.contains('delete-btn')) {
+        const id = e.target.dataset.productId;
+        const name = e.target.dataset.productName;
+        if (confirm(`Hapus "${name}"?`)) {
+            location.href = 
+                `/products/${id}/delete/`;
+        }
+    }
+});
+&lt;/script&gt;</code>
+                </div>
+
+                <div class="example-demo">
+                    <button class="btn btn-danger delete-btn-demo" data-product-id="4" data-product-name="Produk D">
+                        🗑️ Hapus Produk D
+                    </button>
+                </div>
+
+                <div class="note">
+                    ✓ Professional dan scalable untuk multiple items
+                </div>
+            </div>
+
+            <!-- Contoh 5: Form Hidden -->
+            <div class="example-card">
+                <h2>5️⃣ Form Hidden dengan Post Method</h2>
+                <p class="description">
+                    Form tersembunyi untuk DELETE method atau mengirim CSRF token dengan aman.
+                </p>
+
+                <div class="code-block">
+                    <code>&lt;button class="btn btn-danger" 
+        onclick="confirmAndDeleteForm('Produk E', 'form5')"&gt;
+    🗑️ Hapus Produk E
+&lt;/button&gt;
+
+&lt;form id="form5" method="post" 
+      action="/products/5/delete/" style="display:none"&gt;
+    {% csrf_token %}
+&lt;/form&gt;
+
+&lt;script&gt;
+function confirmAndDeleteForm(name, formId) {
+    if (confirm(`Hapus "${name}"?`)) {
+        document.getElementById(formId).submit();
+    }
+}
+&lt;/script&gt;</code>
+                </div>
+
+                <div class="example-demo">
+                    <button class="btn btn-danger" onclick="confirmAndDeleteForm('Produk E', 'form5')">
+                        🗑️ Hapus Produk E
+                    </button>
+                    <form id="form5" method="post" style="display:none">
+                        <!-- CSRF token would be here -->
+                    </form>
+                </div>
+
+                <div class="note">
+                    ✓ Aman untuk production - menggunakan POST dan CSRF token
+                </div>
+            </div>
+
+            <!-- Contoh 6: Bootstrap Modal Style -->
+            <div class="example-card">
+                <h2>6️⃣ Custom Modal Dialog</h2>
+                <p class="description">
+                    Menggunakan custom HTML dialog untuk tampilan lebih professional.
+                </p>
+
+                <div class="code-block">
+                    <code>&lt;button class="btn btn-danger" 
+        onclick="showDeleteModal('Produk F', 6)"&gt;
+    🗑️ Hapus Produk F
+&lt;/button&gt;
+
+&lt;dialog id="deleteModal"&gt;
+    &lt;h3&gt;Konfirmasi Penghapusan&lt;/h3&gt;
+    &lt;p id="modalText"&gt;&lt;/p&gt;
+    &lt;button onclick="confirmDelete()"&gt;Hapus&lt;/button&gt;
+    &lt;button onclick="cancelDelete()"&gt;Batal&lt;/button&gt;
+&lt;/dialog&gt;</code>
+                </div>
+
+                <div class="example-demo">
+                    <button class="btn btn-danger" onclick="alert('Dialog HTML native style')">
+                        🗑️ Hapus Produk F
+                    </button>
+                </div>
+
+                <div class="note">
+                    ℹ️ Lebih modern tapi perlu polyfill untuk browser lama
+                </div>
+            </div>
+        </div>
+
+        <!-- Best Practices -->
+        <div style="background: white; padding: 20px; border-radius: 8px; margin-top: 20px;">
+            <h2 style="color: #333; margin-bottom: 15px;">📋 Best Practices untuk Tombol Hapus</h2>
+            <ul style="color: #666; line-height: 1.8;">
+                <li><strong>Selalu gunakan POST method:</strong> Hindari GET untuk operasi destructive</li>
+                <li><strong>Include CSRF token:</strong> Keamanan penting di Django</li>
+                <li><strong>Tampilkan informasi produk:</strong> Sebelum penghapusan akhir</li>
+                <li><strong>Gunakan konfirmasi ganda:</strong> Page confirm + JavaScript confirm</li>
+                <li><strong>Berikan visual feedback:</strong> Disable button saat proses, show spinner</li>
+                <li><strong>Log penghapusan:</strong> Track siapa yang menghapus apa dan kapan</li>
+                <li><strong>Pertimbangkan soft delete:</strong> Simpan data, hanya tandai sebagai deleted</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Contoh 1: Form dengan confirm
+        function confirmDelete(event, productName) {
+            event.preventDefault();
+            if (confirm(`Yakin hapus "${productName}"?`)) {
+                alert('Produk dihapus! (simulasi)');
+            }
+        }
+
+        // Contoh 3: Custom function
+        function deleteWithConfirm(name, id) {
+            if (confirm(`Apakah Anda yakin ingin menghapus:\n\n"${name}"?`)) {
+                alert(`Produk "${name}" dihapus! (simulasi)\nURL: /products/${id}/delete/`);
+            }
+        }
+
+        // Contoh 4: Event delegation
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('delete-btn-demo')) {
+                const id = e.target.dataset.productId;
+                const name = e.target.dataset.productName;
+                if (confirm(`Apakah Anda yakin ingin menghapus:\n\n"${name}"?`)) {
+                    alert(`Produk "${name}" dihapus! (simulasi)\nURL: /products/${id}/delete/`);
+                }
+            }
+        });
+
+        // Contoh 5: Form hidden
+        function confirmAndDeleteForm(name, formId) {
+            if (confirm(`Apakah Anda yakin ingin menghapus:\n\n"${name}"?`)) {
+                alert(`Produk "${name}" dihapus! (simulasi)\nForm disubmit: ${formId}`);
+            }
+        }
+    </script>
+</body>
+</html>
